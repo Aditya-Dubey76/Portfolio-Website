@@ -11,12 +11,61 @@
   font-family: "Poppins", sans-serif;
   scroll-behavior: smooth;
   color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100%;
+  background-color: #050816;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+canvas {
+  display: block;
+  /* Allow vertical page scroll on touch devices; 3D drag is disabled in controls */
+  touch-action: pan-y;
+}
+
+/* Vertical timeline: keep content readable on narrow screens */
+.vertical-timeline-element-content {
+  word-break: break-word;
+}
+
+.vertical-timeline-element-date {
+  white-space: normal !important;
+}
+
+@supports (height: 100svh) {
+  .min-h-svh-screen {
+    min-height: 100svh;
+  }
 }
 
 .hash-span {
-  margin-top: -100px;
-  padding-bottom: 100px;
+  margin-top: -80px;
+  padding-bottom: 80px;
   display: block;
+}
+
+.hero-rings-canvas,
+.hero-rings-canvas canvas {
+  background: transparent !important;
+  pointer-events: none !important;
+  touch-action: pan-y !important;
 }
 
 .black-gradient {
